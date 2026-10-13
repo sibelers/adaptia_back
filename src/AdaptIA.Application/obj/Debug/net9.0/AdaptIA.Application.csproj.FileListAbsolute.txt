@@ -1,0 +1,15 @@
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.csproj.AssemblyReference.cache
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.AssemblyInfoInputs.cache
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.AssemblyInfo.cs
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\bin\Debug\net9.0\AdaptIA.Application.deps.json
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\bin\Debug\net9.0\AdaptIA.Application.dll
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\bin\Debug\net9.0\AdaptIA.Application.pdb
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\bin\Debug\net9.0\AdaptIA.Domain.dll
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\bin\Debug\net9.0\AdaptIA.Domain.pdb
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA..2CB06DEB.Up2Date
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.dll
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\refint\AdaptIA.Application.dll
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\AdaptIA.Application.pdb
+C:\Users\User\Documents\AdaptIA\Backend\API\src\AdaptIA.Application\obj\Debug\net9.0\ref\AdaptIA.Application.dll

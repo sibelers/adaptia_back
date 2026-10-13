@@ -1,0 +1,22 @@
+using AdaptIA.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace AdaptIA.Infrastructure.Persistence.Configurations;
+
+public sealed class TeacherSubjectConfiguration : IEntityTypeConfiguration<TeacherSubject>
+{
+    public void Configure(EntityTypeBuilder<TeacherSubject> builder)
+    {
+        builder.ToTable("TeacherSubjects");
+
+        builder.HasKey(ts => ts.Id);
+
+        builder.Property(ts => ts.SubjectName)
+            .IsRequired()
+            .HasMaxLength(100);
+
+        builder.HasIndex(ts => new { ts.TeacherId, ts.SubjectName })
+            .IsUnique();
+    }
+}
