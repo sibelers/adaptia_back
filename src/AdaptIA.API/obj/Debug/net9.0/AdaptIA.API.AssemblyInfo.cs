@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AdaptIA.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+414663e7c2ee2aedace6247cb52a1e072473eafd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0478580467a5527b687d2b3cbcfafc15261dafd5")]
 [assembly: System.Reflection.AssemblyProductAttribute("AdaptIA.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AdaptIA.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
