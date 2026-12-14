@@ -19,17 +19,17 @@ public sealed class GetTeacherByIdQueryHandler(ISqlConnectionFactory sqlConnecti
 
         const string sqlUser = """
             SELECT 
-                u.Id        AS UserId,
-                u.Name,
-                u.Email,
-                u.Cpf,
-                u.SchoolId,
-                s.Name      AS SchoolName,
-                u.IsActive,
-                u.CreatedAt
-            FROM Users u
-            INNER JOIN Schools s ON s.Id = u.SchoolId
-            WHERE u.Id = @TeacherUserId AND u.Role = 'Teacher'
+                u."Id"        AS "UserId",
+                u."Name",
+                u."Email",
+                u."Cpf",
+                u."SchoolId",
+                s."Name"      AS "SchoolName",
+                u."IsActive",
+                u."CreatedAt"
+            FROM "Users" u
+            INNER JOIN "Schools" s ON s."Id" = u."SchoolId"
+            WHERE u."Id" = @TeacherUserId AND u."Role" = 'Teacher'
             """;
 
         var teacherBase = await connection.QueryFirstOrDefaultAsync<TeacherDtoRaw>(
@@ -38,8 +38,8 @@ public sealed class GetTeacherByIdQueryHandler(ISqlConnectionFactory sqlConnecti
         if (teacherBase is null)
             return Result.Failure<TeacherDto>(AppError.NotFound("Teacher", request.TeacherUserId.ToString()));
 
-        const string sqlSubjects = "SELECT SubjectName FROM TeacherSubjects WHERE TeacherId = @TeacherUserId ORDER BY SubjectName";
-        const string sqlYears    = "SELECT AcademicYear FROM TeacherAcademicYears WHERE TeacherId = @TeacherUserId ORDER BY AcademicYear";
+        const string sqlSubjects = "SELECT \"SubjectName\" FROM \"TeacherSubjects\" WHERE \"TeacherId\" = @TeacherUserId ORDER BY \"SubjectName\"";
+        const string sqlYears    = "SELECT \"AcademicYear\" FROM \"TeacherAcademicYears\" WHERE \"TeacherId\" = @TeacherUserId ORDER BY \"AcademicYear\"";
 
         var subjects = (await connection.QueryAsync<string>(
             new CommandDefinition(sqlSubjects, new { request.TeacherUserId }, cancellationToken: cancellationToken))).ToList();

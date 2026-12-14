@@ -1,39 +1,34 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj": {}
+    "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\AdaptIA.Application.csproj": {
+    "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\AdaptIA.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\AdaptIA.Application.csproj",
+        "projectUniqueName": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\AdaptIA.Application.csproj",
         "projectName": "AdaptIA.Application",
-        "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\AdaptIA.Application.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\obj\\",
+        "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\AdaptIA.Application.csproj",
+        "packagesPath": "C:\\Users\\SIBELE\\.nuget\\packages\\",
+        "outputPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\SIBELE\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
+            "framework": "net9.0",
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
-                "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj"
+              "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
+                "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj"
               }
             }
           }
@@ -48,10 +43,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -91,36 +87,31 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
+    "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj",
+        "projectUniqueName": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj",
         "projectName": "AdaptIA.Domain",
-        "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\obj\\",
+        "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj",
+        "packagesPath": "C:\\Users\\SIBELE\\.nuget\\packages\\",
+        "outputPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\SIBELE\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
+            "framework": "net9.0",
             "targetAlias": "net9.0",
             "projectReferences": {}
           }
@@ -135,10 +126,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "imports": [
             "net461",
@@ -156,43 +148,38 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj": {
+    "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj",
         "projectName": "AdaptIA.Infrastructure",
-        "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Infrastructure\\obj\\",
+        "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Infrastructure\\AdaptIA.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\SIBELE\\.nuget\\packages\\",
+        "outputPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\SIBELE\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
+            "framework": "net9.0",
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\AdaptIA.Application.csproj": {
-                "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Application\\AdaptIA.Application.csproj"
+              "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\AdaptIA.Application.csproj": {
+                "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Application\\AdaptIA.Application.csproj"
               },
-              "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
-                "projectPath": "C:\\Users\\User\\Documents\\AdaptIA\\Backend\\API\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj"
+              "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj": {
+                "projectPath": "C:\\Projetos\\AdaptIA\\adaptia_back\\src\\AdaptIA.Domain\\AdaptIA.Domain.csproj"
               }
             }
           }
@@ -207,10 +194,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -221,21 +209,17 @@
               "target": "Package",
               "version": "[2.1.89, )"
             },
-            "Microsoft.Data.SqlClient": {
-              "target": "Package",
-              "version": "[5.*, )"
-            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.*, )"
             },
-            "Microsoft.EntityFrameworkCore.SqlServer": {
+            "Microsoft.Extensions.Options.ConfigurationExtensions": {
               "target": "Package",
               "version": "[9.*, )"
             },
-            "Microsoft.Extensions.Options.ConfigurationExtensions": {
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[9.*, )"
             },
@@ -260,7 +244,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

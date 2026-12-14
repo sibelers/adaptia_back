@@ -2,6 +2,7 @@ using AdaptIA.API.Extensions;
 using AdaptIA.API.Middlewares;
 using AdaptIA.Application;
 using AdaptIA.Infrastructure;
+using AdaptIA.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,9 @@ builder.Services.AddCors(options =>
 
 // ─────────────────────────────────────────────────────────────────────────
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+    await DatabaseInitializer.InitializeAsync(app.Services, builder.Configuration);
 
 // ── Middleware pipeline ────────────────────────────────────────────────────
 app.UseMiddleware<ExceptionHandlingMiddleware>();

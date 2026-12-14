@@ -19,25 +19,25 @@ public sealed class ListSchoolsQueryHandler(ISqlConnectionFactory sqlConnectionF
 
         var sql = """
             SELECT 
-                s.Id,
-                s.Name,
-                s.Cnpj,
-                s.Address,
-                s.City,
-                s.State,
-                s.Phone,
-                s.IsActive,
-                s.CreatedAt,
-                COALESCE(u.Name, '')  AS AdminName,
-                COALESCE(u.Email, '') AS AdminEmail
-            FROM Schools s
-            LEFT JOIN Users u ON u.SchoolId = s.Id AND u.Role = 'SchoolAdmin'
+                s."Id",
+                s."Name",
+                s."Cnpj",
+                s."Address",
+                s."City",
+                s."State",
+                s."Phone",
+                s."IsActive",
+                s."CreatedAt",
+                COALESCE(u."Name", '')  AS "AdminName",
+                COALESCE(u."Email", '') AS "AdminEmail"
+            FROM "Schools" s
+            LEFT JOIN "Users" u ON u."SchoolId" = s."Id" AND u."Role" = 'SchoolAdmin'
             """;
 
         if (request.OnlyActive == true)
-            sql += " WHERE s.IsActive = 1";
+            sql += " WHERE s.\"IsActive\" = true";
 
-        sql += " ORDER BY s.Name ASC";
+        sql += " ORDER BY s.\"Name\" ASC";
 
         var schools = await connection.QueryAsync<SchoolDto>(
             new CommandDefinition(sql, cancellationToken: cancellationToken));

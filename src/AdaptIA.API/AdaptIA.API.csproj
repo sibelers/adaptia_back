@@ -4,6 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>1e8fcad3-51d0-41ab-9c2c-bdaed47df774</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,4 +18,7 @@
     <ProjectReference Include="..\AdaptIA.Infrastructure\AdaptIA.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.*" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

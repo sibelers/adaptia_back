@@ -6,6 +6,7 @@ using AdaptIA.Infrastructure.Options;
 using AdaptIA.Infrastructure.Persistence;
 using AdaptIA.Infrastructure.Repositories;
 using AdaptIA.Infrastructure.Services;
+using Dapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,11 +21,12 @@ public static class DependencyInjection
     {
         // ── Database (EF Core) ────────────────────────────────────────────
         services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(
+            options.UseNpgsql(
                 configuration.GetConnectionString("DefaultConnection"),
-                sql => sql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+                npgsql => npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
 
         // ── Dapper Connection Factory ─────────────────────────────────────
+        SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
         services.AddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
 
         // ── Options ───────────────────────────────────────────────────────

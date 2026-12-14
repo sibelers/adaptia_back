@@ -20,27 +20,27 @@ public sealed class ListTeachersQueryHandler(ISqlConnectionFactory sqlConnection
 
         var sql = """
             SELECT 
-                u.Id        AS UserId,
-                u.Name,
-                u.Email,
-                u.Cpf,
-                u.SchoolId,
-                s.Name      AS SchoolName,
-                u.IsActive,
-                u.CreatedAt,
-                ts.SubjectName,
-                tay.AcademicYear
-            FROM Users u
-            INNER JOIN Schools s ON s.Id = u.SchoolId
-            LEFT JOIN TeacherSubjects ts ON ts.TeacherId = u.Id
-            LEFT JOIN TeacherAcademicYears tay ON tay.TeacherId = u.Id
-            WHERE u.Role = 'Teacher' AND u.SchoolId = @SchoolId
+                u."Id"        AS "UserId",
+                u."Name",
+                u."Email",
+                u."Cpf",
+                u."SchoolId",
+                s."Name"      AS "SchoolName",
+                u."IsActive",
+                u."CreatedAt",
+                ts."SubjectName",
+                tay."AcademicYear"
+            FROM "Users" u
+            INNER JOIN "Schools" s ON s."Id" = u."SchoolId"
+            LEFT JOIN "TeacherSubjects" ts ON ts."TeacherId" = u."Id"
+            LEFT JOIN "TeacherAcademicYears" tay ON tay."TeacherId" = u."Id"
+            WHERE u."Role" = 'Teacher' AND u."SchoolId" = @SchoolId
             """;
 
         if (request.OnlyActive)
-            sql += " AND u.IsActive = 1";
+            sql += " AND u.\"IsActive\" = true";
 
-        sql += " ORDER BY u.Name ASC";
+        sql += " ORDER BY u.\"Name\" ASC";
 
         var teacherMap = new Dictionary<Guid, TeacherDtoBuilder>();
 

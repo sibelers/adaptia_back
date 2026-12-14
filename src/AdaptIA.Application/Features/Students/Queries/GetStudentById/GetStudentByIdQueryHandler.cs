@@ -19,32 +19,32 @@ public sealed class GetStudentByIdQueryHandler(ISqlConnectionFactory sqlConnecti
 
         const string sql = """
             SELECT 
-                s.Id,
-                s.Name,
-                s.AcademicYear,
-                s.BirthDate,
-                s.SchoolId,
-                sc.Name AS SchoolName,
-                s.IsActive,
-                s.CreatedAt,
-                p.Cid,
-                p.Interests,
-                p.SensitivitiesAndTriggers,
-                p.ExternalSupport,
-                p.CommunicationPreferences,
-                p.GuardianName,
-                p.GuardianPhone,
-                p.GuardianEmail,
-                p.GuardianRelationship,
-                p.ObservedNeurodivergence,
-                p.AccommodationsNeeded,
-                p.ReadingWritingLevel,
-                p.GeneralNotes,
-                p.UpdatedAt
-            FROM Students s
-            INNER JOIN Schools sc ON sc.Id = s.SchoolId
-            LEFT JOIN StudentProfiles p ON p.StudentId = s.Id
-            WHERE s.Id = @StudentId
+                s."Id",
+                s."Name",
+                s."AcademicYear",
+                s."BirthDate",
+                s."SchoolId",
+                sc."Name" AS "SchoolName",
+                s."IsActive",
+                s."CreatedAt",
+                p."Cid",
+                p."Interests",
+                p."SensitivitiesAndTriggers",
+                p."ExternalSupport",
+                p."CommunicationPreferences",
+                p."GuardianName",
+                p."GuardianPhone",
+                p."GuardianEmail",
+                p."GuardianRelationship",
+                p."ObservedNeurodivergence",
+                p."AccommodationsNeeded",
+                p."ReadingWritingLevel",
+                p."GeneralNotes",
+                p."UpdatedAt"
+            FROM "Students" s
+            INNER JOIN "Schools" sc ON sc."Id" = s."SchoolId"
+            LEFT JOIN "StudentProfiles" p ON p."StudentId" = s."Id"
+            WHERE s."Id" = @StudentId
             """;
 
         var row = await connection.QueryFirstOrDefaultAsync<StudentFullRow>(

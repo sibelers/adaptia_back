@@ -19,20 +19,20 @@ public sealed class GetSchoolByIdQueryHandler(ISqlConnectionFactory sqlConnectio
 
         const string sql = """
             SELECT 
-                s.Id,
-                s.Name,
-                s.Cnpj,
-                s.Address,
-                s.City,
-                s.State,
-                s.Phone,
-                s.IsActive,
-                s.CreatedAt,
-                COALESCE(u.Name, '')  AS AdminName,
-                COALESCE(u.Email, '') AS AdminEmail
-            FROM Schools s
-            LEFT JOIN Users u ON u.SchoolId = s.Id AND u.Role = 'SchoolAdmin'
-            WHERE s.Id = @Id
+                s."Id",
+                s."Name",
+                s."Cnpj",
+                s."Address",
+                s."City",
+                s."State",
+                s."Phone",
+                s."IsActive",
+                s."CreatedAt",
+                COALESCE(u."Name", '')  AS "AdminName",
+                COALESCE(u."Email", '') AS "AdminEmail"
+            FROM "Schools" s
+            LEFT JOIN "Users" u ON u."SchoolId" = s."Id" AND u."Role" = 'SchoolAdmin'
+            WHERE s."Id" = @Id
             """;
 
         var school = await connection.QueryFirstOrDefaultAsync<SchoolDto>(
