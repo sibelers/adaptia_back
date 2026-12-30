@@ -7,8 +7,7 @@ namespace AdaptIA.Infrastructure.Data;
 
 public sealed class SqlConnectionFactory(IConfiguration configuration) : ISqlConnectionFactory
 {
-    private readonly string _connectionString = configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não encontrada.");
+    private readonly string _connectionString = PostgresConnectionStringResolver.Resolve(configuration);
 
     public IDbConnection CreateConnection() => new NpgsqlConnection(_connectionString);
 }

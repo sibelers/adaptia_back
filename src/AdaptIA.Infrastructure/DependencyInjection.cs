@@ -20,10 +20,19 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         // ── Database (EF Core) ────────────────────────────────────────────
+        var connectionString = PostgresConnectionStringResolver.Resolve(configuration);
+
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(
-                configuration.GetConnectionString("DefaultConnection"),
-                npgsql => npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+                connectionString,
+                npgsql =>
+                {
+                    npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName);
+                    npgsql.EnableRetryOnFailure(
+                        maxRetryCount: 5,
+                        maxRetryDelay: TimeSpan.FromSeconds(5),
+                        errorCodesToAdd: null);
+                }));
 
         // ── Dapper Connection Factory ─────────────────────────────────────
         SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());

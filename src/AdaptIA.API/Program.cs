@@ -3,6 +3,7 @@ using AdaptIA.API.Middlewares;
 using AdaptIA.Application;
 using AdaptIA.Infrastructure;
 using AdaptIA.Infrastructure.Persistence;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,14 +20,26 @@ builder.Services.AddControllers();
 // ── Swagger ───────────────────────────────────────────────────────────────
 builder.Services.AddSwaggerWithAuth();
 
+// ── Proxy reverso (Railway terminate TLS na borda) ────────────────────────
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 // ── CORS ──────────────────────────────────────────────────────────────────
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AdaptIA", policy =>
     {
-        var origins = builder.Configuration
+        var origins = (builder.Configuration
             .GetSection("Cors:AllowedOrigins")
-            .Get<string[]>() ?? [];
+            .Get<string[]>() ?? [])
+            .Select(origin => origin.Trim().TrimEnd('/'))
+            .Where(origin => !string.IsNullOrWhiteSpace(origin))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
 
         policy
             .WithOrigins(origins)
@@ -38,13 +51,20 @@ builder.Services.AddCors(options =>
 // ─────────────────────────────────────────────────────────────────────────
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+var initializeDatabaseOnStartup = app.Environment.IsDevelopment()
+    || builder.Configuration.GetValue<bool>("Database:InitializeOnStartup");
+
+if (initializeDatabaseOnStartup)
     await DatabaseInitializer.InitializeAsync(app.Services, builder.Configuration);
 
+var swaggerEnabled = app.Environment.IsDevelopment()
+    || builder.Configuration.GetValue<bool>("Swagger:Enabled");
+
 // ── Middleware pipeline ────────────────────────────────────────────────────
+app.UseForwardedHeaders();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-if (app.Environment.IsDevelopment())
+if (swaggerEnabled)
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
@@ -55,13 +75,18 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
+
 app.UseCors("AdaptIA");
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Redireciona a raiz '/' diretamente para o Swagger UI
-app.MapGet("/", () => Results.Redirect("/swagger"));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
+
+app.MapGet("/", () => swaggerEnabled
+    ? Results.Redirect("/swagger")
+    : Results.Ok(new { service = "AdaptIA API", status = "ok" }));
 
 app.MapControllers();
 

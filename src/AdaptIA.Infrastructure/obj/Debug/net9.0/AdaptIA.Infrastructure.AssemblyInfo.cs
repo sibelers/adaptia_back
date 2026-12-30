@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AdaptIA.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1b253e301c836ec1b03920f727b2be1083eea70")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52390cc9dfa92cc9431ad1a9a14e4fe7b0b337f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("AdaptIA.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AdaptIA.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
