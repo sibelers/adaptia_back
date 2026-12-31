@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AdaptIA.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52390cc9dfa92cc9431ad1a9a14e4fe7b0b337f7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05b890afaef0644cc1d8e01b527f10c49a49ead4")]
 [assembly: System.Reflection.AssemblyProductAttribute("AdaptIA.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AdaptIA.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

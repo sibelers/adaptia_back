@@ -20,9 +20,9 @@ public sealed class StudentsController(ISender sender) : ControllerBase
     /// <summary>Cadastra um novo Aluno na escola do usuário logado.</summary>
     /// <response code="201">Aluno cadastrado com sucesso.</response>
     /// <response code="400">Dados inválidos.</response>
-    /// <response code="403">Acesso negado. Apenas administradores escolares podem cadastrar alunos.</response>
+    /// <response code="403">Acesso negado. Apenas administradores escolares, professores e administradores de sistema podem cadastrar alunos.</response>
     [HttpPost]
-    [Authorize(Roles = "SchoolAdmin,SystemAdmin")]
+    [Authorize(Roles = "SchoolAdmin,Teacher,SystemAdmin")]
     [ProducesResponseType(typeof(CreateStudentResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
